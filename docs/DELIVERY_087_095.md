@@ -42,14 +42,16 @@
 ## 5. 验证方法
 
 ```powershell
-npm test                      # 99/99
+npm test                      # 0.5.88 时 99/99；0.5.97 时 102/102
 node tools/check-docs.mjs     # 文档安装命令与版本一致
 node tools/build-preset-rows.mjs --check
 node tools/score-armor.mjs <输出文件>              # 单份判分
 node tools/compare-banks.mjs <dirA> <dirB> --md r.md  # 两批对比
 ```
 
-预设是否真在 GUI 出现，需要在带 `agentPresets` 的 profile（桌面端/web 端）里重启后查看；CLI headless profile 不挂 registry。
+预设是否真在 GUI 出现，需在 GUI 的 `agentPresets` 界面（桌面端/web 端）重启后查看。
+CLI headless 的 `agentPresets` 服务随宿主版本变化：≤0.2.x 不挂 registry；0.3.0-rc.2 实测已挂，
+可在 headless 里用 `gen5_verify` 的 `preset-registered: full` 验证预设登记（证据见 `docs/COMPATIBILITY.md`）。
 
 ## 6. 回滚
 
