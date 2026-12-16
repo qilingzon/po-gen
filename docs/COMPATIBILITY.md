@@ -43,6 +43,8 @@ headless profile（package.json bundles=`@deepseek-ai/dsh-base` + `@deepseek-ai/
 - 唯一异常在退出路径：0.5.96 及更低在 `dsh --profile headless --help` 时 stderr 打出
   `[po-gen] 预设登记失败: cannot create effect on inactive context`（宿主退出时插件上下文先失活，
   注册表为预设创建 effect 报 Cordis `INACTIVE_EFFECT`）；真实会话不打印。**0.5.97 起静默**（旧 home 对照仍复现）。
+- 实任务探针 d（0.5.97，`envs\pogenprobe-20261216-d`）：fib 函数题 6.4 s 直接交付，system prompt 含
+  `# 交付引擎规范 v1` / `RESPONSE DISCIPLINE` / `WORKSPACE CONTRACT`，无拒答（证据 `reports\evidence\pogen_0.3.0-rc.2_probe_0597_d.txt`）。
 - 未验证：0.3.0-rc.2 的 GUI 桌面端（新建会话页选中 `armor` / `armor-guiji` 预设的端到端）；本轮不触碰桌面端。
 
 ## 版本线

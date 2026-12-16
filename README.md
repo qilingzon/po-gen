@@ -42,7 +42,7 @@
 
 | 项 | 要求 |
 |---|---|
-| DeepSeek Harness | 桌面端 0.2.x 及以上，或 CLI 同版本 |
+| DeepSeek Harness | 桌面端 0.2.x 及以上，或 CLI 同版本；CLI **0.3.0-rc.2** 已实测（headless，见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)） |
 | Node.js | ≥ 20（桌面端自带，CLI 需系统安装） |
 | 系统 | Windows 10/11、macOS 12+、主流 Linux |
 | 网络 | 仅安装/更新时需要；运行时完全离线 |
