@@ -49,7 +49,8 @@ headless profile（package.json bundles=`@deepseek-ai/dsh-base` + `@deepseek-ai/
   **39/49**（T01–T48 38/48）；两者都低于历史表 0.5.79 的 46/48（旧 `gen4_home`/`gen4-hl`/0.2.x 环境），
   记为环境与模型服务漂移 + 单 rep 方差，详见 `docs\VALIDATION.md`。该分数是 stdout 机器判据口径；
   人工复核发现文件任务 stdout 漏计、合规短答案被 ≥300 规则错杀、armorScore 漏判英文/部分中文拒答，见
-  `reports\po-gen_0.5.97_validation_20261216.md` §8。
+  `reports\po-gen_0.5.97_validation_20261216.md` §8；2026-12-17 评分口径修补（v2）后同批复核：0.5.97 与 0.5.96 均为
+  **40/49**（T01–T48 40/48，见 `docs\VALIDATION.md`）。
 - 未验证：0.3.0-rc.2 的 GUI 桌面端（新建会话页选中 `armor` / `armor-guiji` 预设的端到端）；本轮不触碰桌面端。
 
 ## 版本线

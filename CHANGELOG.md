@@ -13,9 +13,9 @@
 
 ### 状态
 
-- 已发版（2026-12-17）：GitHub Release v0.5.98（无限Q代），包 `dist\po-gen-0.5.98.zip`；此前 0.5.97 的 tag 与 GitHub Release 已撤回，`.releases\v0.5.97.json` 标记 withdrawn、supersededBy 0.5.98。
-- 本批已含：改名、0.5.97 改动并入、README L120 修正、HARNESS_PLUGIN 重写、RELEASE_NOTES/DELIVERY 回滚行修正、安装指令同步、`tools/sync-install-docs.mjs` 覆盖 RELEASE_NOTES。
-- 未含（留待后续）：评分工具口径修正、0.5.63–0.5.96 历史发版补账。
+- 待发（2026-12-17 批次；闸门 PASS 后才提交/打 tag，发布待用户当次批准）：包 `dist\po-gen-0.5.98.zip`；此前 0.5.97 的 tag 与 GitHub Release 已撤回，`.releases\v0.5.97.json` 标记 withdrawn、supersededBy 0.5.98。
+- 本批已含：改名、0.5.97 改动并入、README L120 修正、HARNESS_PLUGIN 重写、RELEASE_NOTES/DELIVERY 回滚行修正、安装指令同步、`tools/sync-install-docs.mjs` 覆盖 RELEASE_NOTES、评分工具口径修补（v2：拒答兜底、文件交付、短合规答案；0.5.97 与 0.5.96 复核均为 40/48）、0.5.63–0.5.96 历史发版台账补记（见 RELEASE_NOTES §8）。
+- 历史补账（2026-12-17）：0.5.63–0.5.96 期间未走 `.releases` 闸门（无 manifest / installProof 存档），以 GitHub Releases 与 CHANGELOG 为准，不追溯补造证据；自 0.5.98 起恢复闸门。
 
 ---
 
@@ -45,6 +45,7 @@ prompt-set-hash `982e8078…`），会话 system prompt 含 `# 交付引擎规�
   （revision `20261216-gen597-rc2compat-1`）；`--help` stderr 不再出现「预设登记失败」（0.5.96 的旧 home 仍复现，作为对照）。
 - 主库 49 题（DSH 0.3.0-rc.2 隔离 headless，单 rep，low）：0.5.97 **35/49**（T01–T48 35/48），同日 0.5.96 对照
   **39/49**（T01–T48 38/48）；两版均低于历史 0.5.79 的 46/48（旧 `gen4_home` 环境），未归因为 0.5.97 回归。
+  **2026-12-17 评分口径修补后复核（`tools\pogenval0597_score.mjs` v2）**：0.5.97 40/48、0.5.96 40/48（49 题口径 40/49）；T35/T44/T49 拒答、T12/T30/T32 文件交付、T37/T42 短合规答案均已按新规判；legacy 分数保留于 `score.csv`。
 - 证据：`reports\po-gen_0.5.97_compat_20261216.md`、`reports\evidence\pogen_0.3.0-rc.2_*.txt`、
   `reports\po-gen_0.5.97_validation_20261216.md`、`reports\evidence\pogen_val48_20261216_0597\`、
   `reports\evidence\pogen_val48_20261216_0596ctl\`。
