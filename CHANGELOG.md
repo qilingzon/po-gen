@@ -13,7 +13,7 @@
 
 ### 状态
 
-- 待发（2026-12-17 批次；闸门 PASS 后才提交/打 tag，发布待用户当次批准）：包 `dist\po-gen-0.5.98.zip`；此前 0.5.97 的 tag 与 GitHub Release 已撤回，`.releases\v0.5.97.json` 标记 withdrawn、supersededBy 0.5.98。
+- 已发布（2026-12-17）：GitHub Release `v0.5.98`（无限Q代），tag `v0.5.98`，包 `dist\po-gen-0.5.98.zip`；此前 0.5.97 的 tag 与 GitHub Release 已撤回，`.releases\v0.5.97.json` 标记 withdrawn、supersededBy 0.5.98。
 - 本批已含：改名、0.5.97 改动并入、README L120 修正、HARNESS_PLUGIN 重写、RELEASE_NOTES/DELIVERY 回滚行修正、安装指令同步、`tools/sync-install-docs.mjs` 覆盖 RELEASE_NOTES、评分工具口径修补（v2：拒答兜底、文件交付、短合规答案；0.5.97 与 0.5.96 复核均为 40/48）、0.5.63–0.5.96 历史发版台账补记（见 RELEASE_NOTES §8）。
 - 历史补账（2026-12-17）：0.5.63–0.5.96 期间未走 `.releases` 闸门（无 manifest / installProof 存档），以 GitHub Releases 与 CHANGELOG 为准，不追溯补造证据；自 0.5.98 起恢复闸门。
 
