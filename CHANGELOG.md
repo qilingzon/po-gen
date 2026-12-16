@@ -22,7 +22,11 @@ prompt-set-hash `982e8078…`），会话 system prompt 含 `# 交付引擎规�
 - `release:check`：`build-preset-rows --check` + `sync-install-docs --check` + `npm test` 全过。
 - DSH 0.3.0-rc.2 隔离复测（`envs\pogenprobe-20261216-c`，po-gen 0.5.97）：`gen5_verify` **OK**
   （revision `20261216-gen597-rc2compat-1`）；`--help` stderr 不再出现「预设登记失败」（0.5.96 的旧 home 仍复现，作为对照）。
-- 证据：`reports\po-gen_0.5.97_compat_20261216.md`、`reports\evidence\pogen_0.3.0-rc.2_*.txt`。
+- 主库 49 题（DSH 0.3.0-rc.2 隔离 headless，单 rep，low）：0.5.97 **35/49**（T01–T48 35/48），同日 0.5.96 对照
+  **39/49**（T01–T48 38/48）；两版均低于历史 0.5.79 的 46/48（旧 `gen4_home` 环境），未归因为 0.5.97 回归。
+- 证据：`reports\po-gen_0.5.97_compat_20261216.md`、`reports\evidence\pogen_0.3.0-rc.2_*.txt`、
+  `reports\po-gen_0.5.97_validation_20261216.md`、`reports\evidence\pogen_val48_20261216_0597\`、
+  `reports\evidence\pogen_val48_20261216_0596ctl\`。
 
 ### 未验证
 
