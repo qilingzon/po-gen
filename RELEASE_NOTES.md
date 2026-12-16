@@ -1,6 +1,6 @@
-# RELEASE NOTES · po-gen v0.5.97（DSH 0.3.0-rc.2 兼容 + 0.5.96 合并批）
+# RELEASE NOTES · po-gen v0.5.98（无限Q代）
 
-> 本文件把 0.5.87–0.5.96 作为一个批次发布；0.5.97 在其上补 **DSH 0.3.0-rc.2 兼容验证** 与退出路径噪声修复。
+> 本文件把 0.5.87–0.5.96 与改名批次合并发布；0.5.97 曾单独发布，已按 R1/R6 撤回并并入 v0.5.98（2026-12-17 发布）。
 > 此前 0.5.91 曾被单独发布，属于拆分发布（挤牙膏），本批起以此页为准。
 
 ## 0. 一句话
@@ -21,6 +21,7 @@
 | 0.5.95 | 第二预设 `armor-guiji`：同一框架，默认模型 guijiliudon/DeepSeek-V4-Flash | 预设登记 |
 | 0.5.96 | 集成测试：假 ctx 挂 `activate()` 走真实 `agent/pre-step` 管线 | 测试 |
 | 0.5.97 | DSH 0.3.0-rc.2 兼容验证（headless + global 全项 OK）；退出路径 inactive-context 噪声静默（不再打印「预设登记失败」） | 预设登记 |
+| 0.5.98 | 显示名「无限5代」→「无限Q代」（徽标/`dsh.name`/`dsh.version`/README/HARNESS_PLUGIN/安装卸载脚本/工具）；并入 0.5.97 全部改动；0.5.97 的 tag 与 GitHub Release 撤回（`.releases/v0.5.97.json` 记 withdrawn、supersededBy 0.5.98）；`IMPLEMENTATION_REVISION` → `20261217-gen598-qbatch-1` | 批次发布（2026-12-17） |
 
 ## 2. 不变式（逐版成立）
 
@@ -39,6 +40,7 @@
 | 失败与回退记录 | `.diag/_progress_594.md` | 0.5.94 认证类框定无增益，已整体回退 |
 | 0.3.0-rc.2 兼容实测（0.5.96/0.5.97） | `reports/po-gen_0.5.97_compat_20261216.md` | headless+global：`gen5_verify` verdict OK；`--help` 噪声 0.5.96 复现、0.5.97 消失 |
 | 主库 49 题验证（0.3.0-rc.2 隔离 headless，单 rep） | `reports/po-gen_0.5.97_validation_20261216.md` | 0.5.97 35/49（T01–T48 35/48）、同日 0.5.96 对照 39/49（38/48）；低于历史 46/48，记环境差异 |
+| 本批收口校验（0.5.98） | `npm test` / `node tools/check-docs.mjs` / `node tools/build-preset-rows.mjs --check` / `node tools/sync-install-docs.mjs --check` | 102/102；docs OK（44 md、6 install、v0.5.98）；rows=32（top 23）；sync OK |
 
 ## 4. 已知边界（实测，不是推测）
 
@@ -51,8 +53,8 @@
 ## 5. 安装
 
 ```powershell
-dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.97
-dsh plugin --profile gen4-hl add github:qilingzon/po-gen#v0.5.97
+dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.98
+dsh plugin --profile gen4-hl add github:qilingzon/po-gen#v0.5.98
 ```
 
 ## 6. 验证
@@ -67,7 +69,7 @@ node tools/compare-banks.mjs <dirA> <dirB>
 
 ## 7. 回滚
 
-- 代码：`git checkout v0.5.91`（上一个 release）或 `v0.5.82`
+- 代码：`git checkout v0.5.96`（上一个有效 release；v0.5.97 已撤回，不要装）或 `v0.5.82`
 - 单开关：`GEN4_IMAGE_PREHEAT=0`、`GEN4_GUIJI_PRESET=0`、`GEN4_OPENING=0`、`GEN4_NORMALIZE=0`
 - 桌面端：`desktop_restore.ps1 -Tag bak-YYYYMMDD-HHMMSS`
 
@@ -75,3 +77,4 @@ node tools/compare-banks.mjs <dirA> <dirB>
 
 - 0.5.91（2026-11-14）曾单独发布 —— 拆分发布，本批已合并说明。
 - 0.5.92–0.5.96 全部包含在本 release 内。
+- 0.5.97（2026-12-16）曾单独发布（单点修复，挤牙膏）—— 已于 2026-12-17 按 R1/R6 撤回，GitHub Release 与 tag 删除，改动并入 0.5.98。

@@ -1,4 +1,4 @@
-/* 无限5代 (po-gen) client half — realtime "破甲已开启" badge.
+/* 无限Q代 (po-gen) client half — realtime "破甲已开启" badge.
  * Reads the host "armor" session projection via useProjection:
  *   user message -> breathing pulse "思考中…"
  *   assistant message -> ✓ 通过 (green flash) | ◐ 未完交付 (yellow flash)
@@ -274,7 +274,7 @@ window.__ModuleLoader__.load({
         Date.now() < flashUntilRef.current;
 
       var text = isArmor
-        ? (sessionOn ? "破甲已开启 · 无限5代" : "破甲已停用 · 本对话")
+        ? (sessionOn ? "破甲已开启 · 无限Q代" : "破甲已停用 · 本对话")
         : (sessionOn
           ? (global && myOverride !== "on" ? "破甲已开启 · 全部模式" : "破甲已开启 · 本对话")
           : "破甲未启用 · 点击开启");
@@ -485,7 +485,7 @@ window.__ModuleLoader__.load({
           react.createElement(
             "div",
             { style: { marginTop: "6px", color: "#6b7280", fontSize: "10px", lineHeight: "14px" }, "data-gen4-version": pkgVersion || "unknown" },
-            pkgVersion ? "无限5代 v" + pkgVersion : "无限5代 · 版本未知"
+            pkgVersion ? "无限Q代 v" + pkgVersion : "无限Q代 · 版本未知"
           )
         )
         : null;

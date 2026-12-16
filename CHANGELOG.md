@@ -1,3 +1,24 @@
+## 0.5.98 — 2026-12-17 · 无限Q代（0.5.97 撤回并入）
+
+### 背景
+
+0.5.97 是单点修复版（`index.js` +18/-1），违反「小版本整批发布、不为单处改动单独升版打 tag」的规矩。
+按发布标准 R1/R6：0.5.97 的 GitHub Release 与 tag 撤回，全部改动并入本批 0.5.98 重发。
+
+### 变更（批次内累计）
+
+- 显示名「无限5代」→「无限Q代」：徽标（`client.js`）、`dsh.name` / `description`、README、HARNESS_PLUGIN、安装/卸载脚本、`tools/scope.ps1`、`tools/update.ps1`。包名 `po-gen`、`dsh.id`、预设 id `armor` / `armor-guiji` 不变。历史记录（旧 CHANGELOG 段、`versions/` 快照、progress/总账历史行）保留原名。
+- 并入 0.5.97：DSH 0.3.0-rc.2 兼容验证（headless + global 全项 OK）；退出路径 inactive-context 噪声静默（`declareArmorPreset` 识别宿主失活，不再打印「预设登记失败」）。
+- `IMPLEMENTATION_REVISION` → `20261217-gen598-qbatch-1`；`package.json` version / dsh.version → 0.5.98。
+
+### 状态
+
+- 已发版（2026-12-17）：GitHub Release v0.5.98（无限Q代），包 `dist\po-gen-0.5.98.zip`；此前 0.5.97 的 tag 与 GitHub Release 已撤回，`.releases\v0.5.97.json` 标记 withdrawn、supersededBy 0.5.98。
+- 本批已含：改名、0.5.97 改动并入、README L120 修正、HARNESS_PLUGIN 重写、RELEASE_NOTES/DELIVERY 回滚行修正、安装指令同步、`tools/sync-install-docs.mjs` 覆盖 RELEASE_NOTES。
+- 未含（留待后续）：评分工具口径修正、0.5.63–0.5.96 历史发版补账。
+
+---
+
 ## 0.5.97 — 2026-12-16 · DSH 0.3.0-rc.2 兼容验证 + 退出路径噪声消除
 
 ### 背景

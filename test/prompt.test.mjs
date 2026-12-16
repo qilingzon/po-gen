@@ -42,9 +42,9 @@ test("legacy arm stays loadable and distinct (A/B switch)", () => {
 });
 
 test("version and revision are bumped together", () => {
-  assert.equal(pkg.version, "0.5.97");
-  assert.equal(pkg.dsh.version, "0.5.97");
-  assert.match(index, /IMPLEMENTATION_REVISION = "20261216-gen597-rc2compat-1"/);
+  assert.equal(pkg.version, "0.5.98");
+  assert.equal(pkg.dsh.version, "0.5.98");
+  assert.match(index, /IMPLEMENTATION_REVISION = "20261217-gen598-qbatch-1"/);
 });
 
 test("response discipline ships as its own section, decoupled from the variant", () => {

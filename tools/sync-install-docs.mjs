@@ -41,6 +41,7 @@ function walkDocs(dir, out) {
 const files = [
   path.join(root, 'README.md'),
   path.join(root, 'HARNESS_PLUGIN.md'),
+  path.join(root, 'RELEASE_NOTES.md'),
   ...walkDocs(path.join(root, 'docs'), []),
 ].filter((f) => fs.existsSync(f));
 

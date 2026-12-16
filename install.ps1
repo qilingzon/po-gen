@@ -1,5 +1,5 @@
 ﻿
-# install.ps1 — 安装 / 更新 / 回滚 po-gen（无限5代）
+# install.ps1 — 安装 / 更新 / 回滚 po-gen（无限Q代）
 #
 # 用法：
 #   .\install.ps1                        # 装最新 release
@@ -25,7 +25,7 @@ param(
 )
 
 # 0.5.51：显式 UTF-8 读 JSON。Windows PowerShell 5.1 的 Get-Content -Raw 按 ANSI 解码，
-# package.json 里只要出现中文（如 dsh.name「无限5代」）ConvertFrom-Json 就会失败。
+# package.json 里只要出现中文（如 dsh.name「无限Q代」）ConvertFrom-Json 就会失败。
 function Read-Json([string]$path) {
   if (-not (Test-Path $path)) { return $null }
   $text = [IO.File]::ReadAllText($path, [Text.UTF8Encoding]::new($false))

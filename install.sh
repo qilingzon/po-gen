@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh — 安装 / 更新 / 回滚 po-gen（无限5代）
+# install.sh — 安装 / 更新 / 回滚 po-gen（无限Q代）
 #
 # 用法：
 #   ./install.sh                       # 装最新 release

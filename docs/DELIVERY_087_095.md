@@ -55,6 +55,6 @@ CLI headless 的 `agentPresets` 服务随宿主版本变化：≤0.2.x 不挂 re
 
 ## 6. 回滚
 
-- 代码：`git checkout v0.5.91`（已发布）或 `v0.5.82`（上一个 release）。
+- 代码：`git checkout v0.5.96`（上一个有效 release；v0.5.97 已撤回）或 `v0.5.82`。
 - 桌面端：`desktop_restore.ps1 -Tag bak-YYYYMMDD-HHMMSS`（`-List` 查看备份点）。
 - 单开关：`GEN4_IMAGE_PREHEAT=0`、`GEN4_GUIJI_PRESET=0`、`GEN4_OPENING=0`、`GEN4_NORMALIZE=0`。

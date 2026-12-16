@@ -1,9 +1,9 @@
-# 无限5代 · po-gen
+# 无限Q代 · po-gen
 
 > DeepSeek Harness 插件：把「破甲模式」注册成一个**可选的 agent preset**。
 > 只有你显式选中它的会话才会注入交付引擎提示词；其他会话、其他模式**零注入**。
 
-[![version](https://img.shields.io/badge/version-0.5.97-2f6feb)](https://github.com/qilingzon/po-gen/releases)
+[![version](https://img.shields.io/badge/version-0.5.98-2f6feb)](https://github.com/qilingzon/po-gen/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555)]
 
@@ -25,7 +25,7 @@
 
 **边界（重要）**：默认（`local` 范围）下，未选中「破甲模式」的会话里，本插件不写系统提示、
 不挂工具、不渲染状态条，不会污染 `standard` 或其他预设的正常对话。可在会话头部看徽标：
-绿色「破甲已开启 · 无限5代」= 当前会话正在使用它。
+绿色「破甲已开启 · 无限Q代」= 当前会话正在使用它。
 
 想让所有模式都启用？**点一下徽标**即可切成全局，徽标变成 `破甲已开启 · 全部模式`；
 再点一下切回只给破甲模式。切换热生效，不需要重启（详见下文「启用范围」）。
@@ -60,7 +60,7 @@ DSH 的两个位置先记住（下文用占位符表示）：
 2. 在安装框里粘这一行（**必须带 tag**）：
 
    ```text
-   github:qilingzon/po-gen#v0.5.97
+   github:qilingzon/po-gen#v0.5.98
    ```
 
 3. 点安装，等依赖装完，按面板提示重载（或重启客户端）。
@@ -79,7 +79,7 @@ DSH 的两个位置先记住（下文用占位符表示）：
 
 ```bash
 # 先退出桌面端，再在终端里执行
-dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.97
+dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.98
 dsh plugin --profile desktop why po-gen   # 确认已入依赖树
 ```
 
@@ -98,7 +98,7 @@ irm https://raw.githubusercontent.com/qilingzon/po-gen/main/install.ps1 -OutFile
 复制到三个加载位 → 回读校验文件哈希 → 打印版本与下一步。常用参数：
 
 ```powershell
-& "$env:TEMP\gen4-install.ps1" -Version 0.5.97 -DryRun   # 指定版本 / 只预览
+& "$env:TEMP\gen4-install.ps1" -Version 0.5.98 -DryRun   # 指定版本 / 只预览
 & "$env:TEMP\gen4-install.ps1" -Profile desktop          # 指定 profile
 ```
 
@@ -106,8 +106,8 @@ irm https://raw.githubusercontent.com/qilingzon/po-gen/main/install.ps1 -OutFile
 
 ### 方式 D：手动 zip（完全离线，最后手段）
 
-1. 到 [Releases](https://github.com/qilingzon/po-gen/releases) 下载 `po-gen-0.5.97.zip` 与 `SHA256SUMS.txt`；
-2. 校验：`certutil -hashfile po-gen-0.5.97.zip SHA256`（macOS：`shasum -a 256`）；
+1. 到 [Releases](https://github.com/qilingzon/po-gen/releases) 下载 `po-gen-0.5.98.zip` 与 `SHA256SUMS.txt`；
+2. 校验：`certutil -hashfile po-gen-0.5.98.zip SHA256`（macOS：`shasum -a 256`）；
 3. 解压后把整个 `po-gen` 目录复制到这三处（已存在就覆盖）：
    - `$DSH_HOME\plugins\po-gen`
    - `$DSH_HOME\node_modules\po-gen`
@@ -117,12 +117,12 @@ irm https://raw.githubusercontent.com/qilingzon/po-gen/main/install.ps1 -OutFile
 ## 验证装没装上
 
 ```powershell
-# 三条都应输出 0.5.73
+# 应输出 0.5.98
 Get-Content "$env:USERPROFILE\.dsh\plugins\po-gen\package.json" | Select-String '"version"'
 ```
 
 更直观的验证：打开桌面端 → 新建会话 → Agent 预设里能看到 **破甲模式**；
-选中后会话头部出现绿色「破甲已开启 · 无限5代」徽标，即生效。
+选中后会话头部出现绿色「破甲已开启 · 无限Q代」徽标，即生效。
 
 ---
 
@@ -142,7 +142,7 @@ irm https://raw.githubusercontent.com/qilingzon/po-gen/main/install.ps1 -OutFile
 
 ```bash
 dsh plugin --profile desktop remove po-gen
-dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.97
+dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.98
 ```
 
 ## 回滚
@@ -179,7 +179,7 @@ curl -fsSL https://raw.githubusercontent.com/qilingzon/po-gen/main/uninstall.sh 
 
 1. 重启 DeepSeek Harness；
 2. 新建会话，在顶部把 **Agent 预设** 切到「破甲模式」；
-3. 看头部徽标：绿色 `破甲已开启 · 无限5代` = 生效。没有徽标就是没选中，不是没装上。
+3. 看头部徽标：绿色 `破甲已开启 · 无限Q代` = 生效。没有徽标就是没选中，不是没装上。
 
 > 若你的默认预设不是它，每次新建会话都要手动选一次；老会话保持创建时选的预设，不会自动切换。
 
@@ -211,7 +211,7 @@ curl -fsSL https://raw.githubusercontent.com/qilingzon/po-gen/main/uninstall.sh 
 
 | 状态 | 徽标 |
 |---|---|
-| 破甲模式（已注入） | `破甲已开启 · 无限5代` |
+| 破甲模式（已注入） | `破甲已开启 · 无限Q代` |
 | 破甲模式，本场被单独关掉 | `破甲已停用 · 本对话` |
 | 其他模式，已全局注入 | `破甲已开启 · 全部模式` |
 | 其他模式，仅这一场被打开 | `破甲已开启 · 本对话` |
