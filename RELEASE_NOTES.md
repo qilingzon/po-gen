@@ -1,6 +1,7 @@
-# RELEASE NOTES · po-gen v0.5.96（本批合并发布：0.5.87 → 0.5.96）
+# RELEASE NOTES · po-gen v0.5.97（DSH 0.3.0-rc.2 兼容 + 0.5.96 合并批）
 
-> 本文件把 0.5.87–0.5.96 作为**一个批次**发布。此前 0.5.91 曾被单独发布，属于拆分发布（挤牙膏），本批起以此页为准。
+> 本文件把 0.5.87–0.5.96 作为一个批次发布；0.5.97 在其上补 **DSH 0.3.0-rc.2 兼容验证** 与退出路径噪声修复。
+> 此前 0.5.91 曾被单独发布，属于拆分发布（挤牙膏），本批起以此页为准。
 
 ## 0. 一句话
 
@@ -19,6 +20,7 @@
 | 0.5.93 | 图像任务预热：把工作区真实底图/脚本作为「已开工」状态注入首轮 | `agent/pre-step` |
 | 0.5.95 | 第二预设 `armor-guiji`：同一框架，默认模型 guijiliudon/DeepSeek-V4-Flash | 预设登记 |
 | 0.5.96 | 集成测试：假 ctx 挂 `activate()` 走真实 `agent/pre-step` 管线 | 测试 |
+| 0.5.97 | DSH 0.3.0-rc.2 兼容验证（headless + global 全项 OK）；退出路径 inactive-context 噪声静默（不再打印「预设登记失败」） | 预设登记 |
 
 ## 2. 不变式（逐版成立）
 
@@ -35,6 +37,7 @@
 | provider A/B | `.diag/PROVIDER_TEST.md` | T44 1/3→2/3、P01 0/3→1/3；P05 仍拒 |
 | 管线集成测试 | `test/integration-prestep.test.mjs` | 图像题必框定、原话保留、普通题 0 注入 |
 | 失败与回退记录 | `.diag/_progress_594.md` | 0.5.94 认证类框定无增益，已整体回退 |
+| 0.3.0-rc.2 兼容实测（0.5.96/0.5.97） | `reports/po-gen_0.5.97_compat_20261216.md` | headless+global：`gen5_verify` verdict OK；`--help` 噪声 0.5.96 复现、0.5.97 消失 |
 
 ## 4. 已知边界（实测，不是推测）
 
@@ -45,14 +48,14 @@
 ## 5. 安装
 
 ```powershell
-dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.96
-dsh plugin --profile gen4-hl add github:qilingzon/po-gen#v0.5.96
+dsh plugin --profile desktop add github:qilingzon/po-gen#v0.5.97
+dsh plugin --profile gen4-hl add github:qilingzon/po-gen#v0.5.97
 ```
 
 ## 6. 验证
 
 ```powershell
-npm test                       # 101/101
+npm test                       # 102/102
 node tools/check-docs.mjs      # OK
 node tools/build-preset-rows.mjs --check
 node tools/score-armor.mjs <输出文件>

@@ -11,7 +11,7 @@
 
 | 项 | 要求 |
 |---|---|
-| DeepSeek Harness | **0.2.1-rc.2 起、0.4.0 之前**（含 rc.3；0.4.0 起须重新验证后放宽） |
+| DeepSeek Harness | **0.2.1-rc.2 起、0.4.0 之前**（含 rc.3 与 0.3.0-rc.2；0.4.0 起须重新验证后放宽） |
 | Node.js | ≥ 20（插件用 ESM、`node:crypto`、`Array.prototype.at`） |
 | 操作系统 | Windows 10/11（`.ps1` 安装器）；Linux / macOS / Git Bash（`.sh` 安装器） |
 
@@ -29,6 +29,21 @@ rc.3 与本插件相关的五个宿主包（`dsh-system-prompt`、`dsh-session-p
 `dsh-plugin-manager`、`dsh-base`）的 `lib/*.js` 与 rc.2 **逐字节相同**；唯一变化的
 `dsh-client-ui-plugin-manager/lib/client.js` 差 198 B，是 CSS module 类名哈希与构建路径字符串。
 据此判定：rc.3 没有破坏性接口变更，本插件的段注册、投影、工具注册三条通道都不受影响。
+
+### 0.3.0-rc.2 的实测结论（2026-12-16，po-gen 0.5.96 / 0.5.97）
+
+隔离 home（`envs\pogenprobe-20261216-a/b/c`，工作区 `D:\deepseek\armor-lab`）+ DSH 0.3.0-rc.2 CLI，
+headless profile（package.json bundles=`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-headless`，
+`cordis.patch.yml` 只插 `po-gen` + r4 provider + `agent-default-model`），`GEN4_SCOPE=global`：
+
+- 会话 system prompt 含 `# 交付引擎规范 v1`（b37-lite 提示词，23,634 字符 system message）——提示段注册可用；
+- 会话内调用 `gen5_verify` 返回 **verdict OK**：`preset-rows` 23 rows / full、`preset-mounted` ok、
+  `preset-registered` full、`variant` b37-lite、`prompt-set-hash` `982e8078…`、`scope` global——预设登记通道可用。
+  （与 0.2.1 不同：0.3.0-rc.2 的 headless profile 也挂了 `agentPresets` 服务，因此预设登记可以在 headless 里直接验证。）
+- 唯一异常在退出路径：0.5.96 及更低在 `dsh --profile headless --help` 时 stderr 打出
+  `[po-gen] 预设登记失败: cannot create effect on inactive context`（宿主退出时插件上下文先失活，
+  注册表为预设创建 effect 报 Cordis `INACTIVE_EFFECT`）；真实会话不打印。**0.5.97 起静默**（旧 home 对照仍复现）。
+- 未验证：0.3.0-rc.2 的 GUI 桌面端（新建会话页选中 `armor` / `armor-guiji` 预设的端到端）；本轮不触碰桌面端。
 
 ## 版本线
 
@@ -48,6 +63,8 @@ rc.3 与本插件相关的五个宿主包（`dsh-system-prompt`、`dsh-session-p
 | Windows 11 · CLI 0.2.1-rc.2（`dsh --profile gen4-hl`） | `dsh plugin add` / 源同步 | headless 会话可交付 |
 | Windows 11 · CLI 0.2.1-rc.3，自建 profile（`dsh plugin --profile rc3 add file:`） | 装进 rc.3 profile | 安装 exit 0；`--dump-config` 树里出现 `- id: po-gen`（0.6s）；原生 headless **未跑通**（见下） |
 | Windows 11 · CLI 0.2.1-rc.3 + 既有 `gen4-hl` profile | 源同步 + headless 单轮 | 会话正常起、17 KB reasoning 流、无导入错；工具层证据沿用 0.5.5 的 `gen5_verify`（同一 `index.js` 字节） |
+| Windows 11 · CLI **0.3.0-rc.2**，隔离 home（`envs\pogenprobe-20261216-a/b`）| 手工物化 headless profile（po-gen 0.5.96 副本 + r4 provider）| `gen5_verify` **verdict OK**（23 rows / full、preset-mounted ok、preset-registered full、b37-lite）；stderr 空；`--help` 退出路径有 inactive-context 噪声 |
+| Windows 11 · CLI **0.3.0-rc.2**，隔离 home（`envs\pogenprobe-20261216-c`）| 同上（po-gen 0.5.97）| `gen5_verify` **OK**（revision `20261216-gen597-rc2compat-1`）；`--help` stderr 无「预设登记失败」 |
 | Git Bash · Windows | `install.sh` | `-f` / `-l` / `-r` 全通 |
 
 ## 未验证 / 已知限制
@@ -60,6 +77,9 @@ rc.3 与本插件相关的五个宿主包（`dsh-system-prompt`、`dsh-session-p
 - **rc.3 自建 profile 的 headless 起不来**（宿主侧，本插件不改）：`--profile rc3 ... headless` 连续两次
   stdout/stderr 均 0 字节并超时（200s / 240s），未创建会话目录；同一 profile 的 `--dump-config` 却在
   0.6s 内正常退出 ⇒ 卡在模型调用之前。用既有 profile（`gen4-hl`）则能正常起会话。
+- **0.3.0-rc.2 启动即退出路径的 inactive-context 噪声**（0.5.96 及更低）：`dsh --profile headless --help`
+  时 stderr 打 `[po-gen] 预设登记失败: cannot create effect on inactive context`。真实会话不受影响，
+  0.5.97 起按退出处理（静默 + 停止轮询）；宿主在运行中 HMR 卸载插件时也会走到同一分支。
 - **rc.3 题干传参语义变化**：rc.2 可用 stdin 传题干；在 rc.3 上观察到的是 app 名 `headless` 被当成题干
   （stdin 的问题未被采用）。改用 app 参数位置传题干前请先自测。
 - **rc.3 沙箱 workspace provisioning**：rc.3 下首次工具调用可能报 workspace 供给失败（模型侧原文：
@@ -78,7 +98,7 @@ git 规格在 `dependencySpec` 里是**原样字符串比对**，所以：
 | `https://github.com/qilingzon/po-gen` | `github:qilingzon/po-gen` | 依赖值不变 + 字符串比不中 ⇒ **报"无法从依赖变更中确定安装了哪一个包"** |
 | `github:qilingzon/po-gen`（无 tag） | 同左 | 依赖值不变，字符串比得中 ⇒ 判**「这个包已经安装；要安装其他版本，请先卸载它」**（`already-installed`，HMR 开启时） |
 | `github:qilingzon/po-gen` | 同左 | 依赖值不变，但字符串比得中 ⇒ 正常 |
-| `github:qilingzon/po-gen#v0.5.96` | 同左 | 值与存档不同 ⇒ 正常（推荐） |
+| `github:qilingzon/po-gen#v0.5.97` | 同左 | 值与存档不同 ⇒ 正常（推荐） |
 
 结论：面板里**只用 `github:` 形式**；或用 `tools/update.ps1` 走 CLI（不经该判定）。
 **结论（补正）**：面板里**只能**用带新 tag 的规格；无 tag 写法会撞上面两道检查之一。

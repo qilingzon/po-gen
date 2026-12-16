@@ -48,7 +48,7 @@ const ACK_TEXT = (() => {
 })();
 
 // 0.5.0 实现修订号：部署验收要求三处副本与该值逐字相等，否则视为"装了旧件"。
-const IMPLEMENTATION_REVISION = "20261114-gen596-integration-1";
+const IMPLEMENTATION_REVISION = "20261216-gen597-rc2compat-1";
 const PROMPT_SET_HASH = createHash("sha256").update(PROMPT_TEXT).digest("hex");
 // GEN5_NORMALIZE: 前置归一化通道开关（A/B 对照时用 0）；GEN5_NORMALIZE_DRYRUN=1 只记录不改写。
 const NORMALIZE_ON = process.env.GEN5_NORMALIZE !== "0";
@@ -989,10 +989,26 @@ function declareArmorPreset(ctx) {
       if (registry === undefined || typeof registry.register !== "function") return false;
       presetRegistry = registry;
       const result = await registerArmorPreset(registry);
+      // 0.5.97（宿主 0.3.0-rc.2）：上下文在登记前/登记中已经失活（--help 退出、
+      // HMR 重载、宿主换代）时，注册表创建 effect 会报 "cannot create effect on
+      // inactive context"。这不是预设坏了，按退出处理：停止重试、不刷错误日志、
+      // 归还已经拿到的登记。修前 --help 末尾会打印一行「预设登记失败」。
+      if (disposed) {
+        try {
+          if (result.release) await result.release();
+        } catch {
+          // 宿主已卸载 registry
+        }
+        return true;
+      }
       release = result.release;
       presetState.mode = result.mode;
       presetState.error = result.error;
       if (result.mode === "none") {
+        if (/inactive context/i.test(result.error)) {
+          disposed = true;
+          return true;
+        }
         console.error("[po-gen] 预设登记失败:", result.error);
         return false;
       }

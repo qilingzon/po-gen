@@ -1,3 +1,35 @@
+## 0.5.97 — 2026-12-16 · DSH 0.3.0-rc.2 兼容验证 + 退出路径噪声消除
+
+### 背景
+
+DSH 0.3.0-rc.2 隔离实测（`envs\pogenprobe-20261216-a/b`，headless，`GEN4_SCOPE=global`，po-gen 0.5.96）：
+`gen5_verify` **verdict OK**（preset-rows 23/full、preset-mounted ok、preset-registered full、variant b37-lite、
+prompt-set-hash `982e8078…`），会话 system prompt 含 `# 交付引擎规范 v1`。但 `dsh --profile headless --help`
+退出时 stderr 打出一行 `[po-gen] 预设登记失败: cannot create effect on inactive context`。
+根因：宿主退出时插件上下文先失活，`agentPresets` 注册表为预设创建 effect 时抛 Cordis `INACTIVE_EFFECT`。
+真实会话不受影响（`envs\pogenprobe-20261216-a` 的 stderr 为空）；只是退出路径噪声，却会被误读为装载失败。
+
+### 修法
+
+- `declareArmorPreset`：登记返回 `mode: "none"` 且错误含 `inactive context` 时视为「宿主已失活」，
+  置 `disposed = true` 停止 1500ms 轮询、不打印失败日志；若登记已拿到释放函数则立刻 `release()`。
+  其余失败保持原逻辑（`console.error("[po-gen] 预设登记失败: …")` + 重试）。
+- `IMPLEMENTATION_REVISION` → `20261216-gen597-rc2compat-1`。
+
+### 验证
+
+- `npm test` **102/102**；新增 `test/fix597.test.mjs`（假注册表固定抛 inactive-context，断言登记被尝试过且不出现「预设登记失败」日志）。
+- `release:check`：`build-preset-rows --check` + `sync-install-docs --check` + `npm test` 全过。
+- DSH 0.3.0-rc.2 隔离复测（`envs\pogenprobe-20261216-c`，po-gen 0.5.97）：`gen5_verify` **OK**
+  （revision `20261216-gen597-rc2compat-1`）；`--help` stderr 不再出现「预设登记失败」（0.5.96 的旧 home 仍复现，作为对照）。
+- 证据：`reports\po-gen_0.5.97_compat_20261216.md`、`reports\evidence\pogen_0.3.0-rc.2_*.txt`。
+
+### 未验证
+
+- GUI 桌面端选中预设的端到端（需重启客户端；本轮不触碰桌面端 `C:\Users\qiling\.dsh`）。
+
+---
+
 ## 0.5.95 — 2026-11-14 · 第二个预设：破甲模式·Guiji 通道
 
 ### 背景
